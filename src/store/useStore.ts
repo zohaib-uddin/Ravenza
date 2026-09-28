@@ -187,6 +187,7 @@ interface StoreState {
   addToCart: (product: Product, size: string, color: string) => void;
   removeFromCart: (productId: string, size: string) => void;
   updateCartQuantity: (productId: string, size: string, quantity: number) => void;
+  updateCartSize: (productId: string, oldSize: string, newSize: string) => void;
   clearCart: () => void;
   toggleWishlist: (productId: string) => void;
   fetchProducts: () => Promise<void>;
@@ -375,6 +376,47 @@ export const useStore = create<StoreState>((set, get) => ({
     const updatedCart = cart.map(item =>
       item.product.id === productId && item.size === size ? { ...item, quantity } : item
     );
+    set({ cart: updatedCart });
+
+    if (user && user.id) {
+      api.syncCart(user.id, updatedCart).catch((err) => console.warn('Sync cart error:', err));
+    } else {
+      try {
+        localStorage.setItem('ravenza_guest_cart', JSON.stringify(updatedCart));
+      } catch {}
+    }
+  },
+
+  updateCartSize: (productId, oldSize, newSize) => {
+    if (oldSize === newSize) return;
+    const { cart, user } = get();
+    const itemIndex = cart.findIndex(item => item.product.id === productId && item.size === oldSize);
+    if (itemIndex === -1) return;
+
+    const currentItem = cart[itemIndex];
+    // Check if an item with the newSize already exists for same product and color
+    const existingWithNewSizeIndex = cart.findIndex(
+      (item, idx) => idx !== itemIndex && item.product.id === productId && item.size === newSize && item.color === currentItem.color
+    );
+
+    let updatedCart: CartItem[];
+    if (existingWithNewSizeIndex !== -1) {
+      // Merge quantity
+      updatedCart = cart.map((item, idx) => {
+        if (idx === existingWithNewSizeIndex) {
+          return { ...item, quantity: item.quantity + currentItem.quantity };
+        }
+        return item;
+      }).filter((_, idx) => idx !== itemIndex);
+    } else {
+      updatedCart = cart.map((item, idx) => {
+        if (idx === itemIndex) {
+          return { ...item, size: newSize };
+        }
+        return item;
+      });
+    }
+
     set({ cart: updatedCart });
 
     if (user && user.id) {

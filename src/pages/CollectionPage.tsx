@@ -432,7 +432,7 @@ fetchPriority={currentHeroIndex === 0 ? "high" : "low"}
       {/* Products Grid Section (Full width edge-to-edge start to end matching Shop All page) */}
       <div className="w-full px-0 sm:px-1 py-4">
         {(isLoading && products.length === 0) ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6 gap-[4px]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6 gap-x-[4px] gap-y-3 sm:gap-y-3.5">
             {Array.from({ length: 12 }).map((_, i) => (
               <motion.div
                 key={`col-skeleton-${i}`}
@@ -477,7 +477,7 @@ fetchPriority={currentHeroIndex === 0 ? "high" : "low"}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.3 }}
-              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6 gap-[4px]"
+              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6 gap-x-[4px] gap-y-3 sm:gap-y-3.5"
             >
               {filteredProducts.map((product, i) => (
                 <ProductCard key={product.id} product={product} index={i} fullWidth />

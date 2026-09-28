@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 
 // Import hero banner images
 import heroImage1 from '../../images/banner1.jpg'; 
-import heroImage2 from '../../images/banner2.jpg'; 
-import heroImage3 from '../../images/banner3.jpg'; 
+import heroImage2 from '../../images/shopbanner2.jfif'; 
+import heroImage3 from '../../images/banner2.jpg'; 
 
 const slides = [
   {

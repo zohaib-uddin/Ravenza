@@ -29,7 +29,7 @@ export default function ProductGrid({ title, subtitle, filterFn, link }: Product
         </div>
 
         {/* 6 cards per row Skeleton product cards matching Shop All edge-to-edge layout */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6 gap-[4px]">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6 gap-x-[4px] gap-y-3 sm:gap-y-3.5">
           {Array.from({ length: 6 }).map((_, i) => (
             <motion.div
               key={`grid-skeleton-${i}`}
@@ -81,13 +81,13 @@ export default function ProductGrid({ title, subtitle, filterFn, link }: Product
         </Link>
       </motion.div>
 
-      {/* Start-to-end full width grid with 6 cards per row exactly like Shop All page */}
+      {/* Start-to-end full width grid with 6 cards per row with 10-14px vertical row gap */}
       <motion.div 
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ staggerChildren: 0.05 }}
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6 gap-[4px]"
+        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6 gap-x-[4px] gap-y-3 sm:gap-y-3.5"
       >
         {filteredProducts.map((product, i) => (
           <ProductCard key={product.id} product={product} index={i} fullWidth />

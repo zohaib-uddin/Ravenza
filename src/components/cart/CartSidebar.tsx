@@ -1,13 +1,13 @@
 import { forwardRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ShoppingBag, Minus, Plus, Trash2, Gift, Sparkles, Check, Tag } from 'lucide-react';
+import { X, ShoppingBag, Minus, Plus, Trash2, ChevronDown, Check, Tag, Gift } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { Link } from 'react-router-dom';
 import { calculateCartDiscounts } from '../../utils/cartDiscounts';
 import { resolveColorHex } from '../../utils/colorUtils';
 
 export default function CartSidebar() {
-  const { cart, removeFromCart, updateCartQuantity, isSidebarOpen, closeSidebar } = useCart();
+  const { cart, removeFromCart, updateCartQuantity, updateCartSize, isSidebarOpen, closeSidebar } = useCart();
   const discounts = calculateCartDiscounts(cart);
   const {
     subtotal,
@@ -65,68 +65,42 @@ export default function CartSidebar() {
               </button>
             </div>
 
-            {/* Top Promotion Banner & Tiered Progress Bar */}
-            <div className="bg-gradient-to-br from-neutral-900 via-neutral-950 to-neutral-900 text-white px-5 py-4 border-b border-neutral-800 shadow-inner">
-              {/* Flat 10% Off Header Badge */}
-              <div className="flex items-center justify-between mb-3">
+            {/* Smooth Minimal Bundle Bonus Banner */}
+            <div className="bg-neutral-950 text-white px-5 py-3.5 border-b border-neutral-800">
+              <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <span className="flex items-center gap-1 bg-amber-400 text-neutral-950 text-[10px] font-black tracking-widest px-2.5 py-0.5 rounded-full uppercase shadow-xs">
-                    <Tag size={10} className="stroke-[2.5]" />
-                    FLAT 10% OFF
+                  <span className="text-[11px] font-bold tracking-widest uppercase text-white">
+                    Bundle Savings
                   </span>
-                  <span className="text-xs font-semibold text-neutral-300">
-                    Auto-Applied on Cart
+                  <span className="text-[11px] text-neutral-400">
+                    • {tierStatusMessage}
                   </span>
                 </div>
-                {tierPercent > 0 && (
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2 py-0.5 rounded-full flex items-center gap-1 animate-pulse">
-                    <Sparkles size={10} />
-                    +{tierPercent}% Extra
-                  </span>
-                )}
-              </div>
-
-              {/* Progress Milestones Header */}
-              <div className="flex items-center justify-between text-[11px] font-bold mb-2">
-                <div className="flex items-center gap-1.5 text-neutral-300">
-                  <Gift size={14} className="text-amber-400 animate-bounce" />
-                  <span>Multi-Buy Bundle Bonus:</span>
-                </div>
-                <span className="text-[10px] text-neutral-400">
-                  {totalQty}/5 items added
+                <span className="text-[11px] font-mono text-neutral-400 font-medium">
+                  {totalQty}/5 items
                 </span>
               </div>
 
-              {/* Tier Progress Track */}
-              <div className="relative w-full h-2.5 bg-neutral-800 rounded-full overflow-hidden mb-2">
+              {/* Smooth Monochrome Progress Bar */}
+              <div className="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden mb-2">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 rounded-full"
+                  className="h-full bg-white rounded-full"
                   initial={{ width: 0 }}
                   animate={{ width: `${progressPercent}%` }}
-                  transition={{ duration: 0.5, ease: 'easeOut' }}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
                 />
               </div>
 
-              {/* Milestone Indicator Pins */}
-              <div className="relative flex justify-between text-[10px] font-bold text-neutral-400 pt-0.5">
-                <div className={`flex items-center gap-1 transition-colors ${unlockedTier1 ? 'text-amber-400 font-extrabold' : 'text-neutral-400'}`}>
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] ${unlockedTier1 ? 'bg-amber-400 text-black' : 'bg-neutral-800 text-neutral-400'}`}>
-                    {unlockedTier1 ? <Check size={9} strokeWidth={3} /> : '2'}
-                  </span>
-                  <span>Add 2: +5% OFF</span>
-                </div>
-                <div className={`flex items-center gap-1 transition-colors ${unlockedTier2 ? 'text-emerald-400 font-extrabold' : 'text-neutral-400'}`}>
-                  <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] ${unlockedTier2 ? 'bg-emerald-400 text-black' : 'bg-neutral-800 text-neutral-400'}`}>
-                    {unlockedTier2 ? <Check size={9} strokeWidth={3} /> : '5'}
-                  </span>
-                  <span>Add 5: +10% OFF</span>
-                </div>
-              </div>
-
-              {/* Dynamic Status message */}
-              <div className="mt-2.5 text-[11px] font-medium text-amber-200/90 bg-neutral-800/80 px-2.5 py-1.5 rounded-lg border border-neutral-700/60 flex items-center gap-1.5">
-                <Sparkles size={12} className="text-amber-400 flex-shrink-0" />
-                <span>{tierStatusMessage}</span>
+              {/* Concise Milestone Status */}
+              <div className="flex items-center justify-between text-[10px] text-neutral-400 font-medium">
+                <span className={unlockedTier1 ? 'text-white font-semibold flex items-center gap-1' : 'flex items-center gap-1'}>
+                  {unlockedTier1 && <Check size={10} strokeWidth={3} />}
+                  Add 2: +5% OFF
+                </span>
+                <span className={unlockedTier2 ? 'text-white font-semibold flex items-center gap-1' : 'flex items-center gap-1'}>
+                  {unlockedTier2 && <Check size={10} strokeWidth={3} />}
+                  Add 5: +10% OFF
+                </span>
               </div>
             </div>
 
@@ -159,6 +133,7 @@ export default function CartSidebar() {
                         index={index}
                         onRemove={() => removeFromCart(item.product.id, item.size)}
                         onUpdateQuantity={(qty) => updateCartQuantity(item.product.id, item.size, qty)}
+                        onUpdateSize={(newSize) => updateCartSize(item.product.id, item.size, newSize)}
                       />
                     ))}
                   </AnimatePresence>
@@ -247,17 +222,19 @@ export default function CartSidebar() {
   );
 }
 
-// Cart Item Component with Detailed Price, Size & Color Dot with Text
+// Cart Item Component with Detailed Price, Dynamic Size Dropdown & Color Dot with Text
 const CartItemRow = forwardRef<HTMLDivElement, { 
   item: any; 
   index: number; 
   onRemove: () => void; 
   onUpdateQuantity: (qty: number) => void;
+  onUpdateSize: (newSize: string) => void;
 }>(function CartItemRow({ 
   item, 
   index, 
   onRemove, 
-  onUpdateQuantity 
+  onUpdateQuantity,
+  onUpdateSize,
 }, ref) {
   const product = item.product;
   const imageSrc = product.image_url || product.images?.[0] || product.image || 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&fit=crop';
@@ -266,6 +243,23 @@ const CartItemRow = forwardRef<HTMLDivElement, {
   const actualPrice = Number(product.salePrice || product.price || product.base_price || 0);
   const comparePrice = Number(product.compare_at_price || product.compare_price || 0);
   const hasComparePrice = comparePrice > actualPrice;
+
+  // Resolve dynamic available sizes
+  const availableSizes: string[] = (() => {
+    let list: string[] = [];
+    if (Array.isArray(product.sizes) && product.sizes.length > 0) {
+      list = [...product.sizes];
+    } else if (Array.isArray(product.attributes?.sizes) && product.attributes.sizes.length > 0) {
+      list = [...product.attributes.sizes];
+    } else if (Array.isArray(product.variants_matrix) && product.variants_matrix.length > 0) {
+      list = Array.from(new Set(product.variants_matrix.map((v: any) => v.size).filter(Boolean)));
+    }
+    if (list.length === 0) list = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+    if (item.size && !list.includes(item.size)) {
+      list.push(item.size);
+    }
+    return list;
+  })();
 
   // Resolve color swatch hex dot
   const colorHex = resolveColorHex(item.color, product.attributes);
@@ -313,12 +307,27 @@ const CartItemRow = forwardRef<HTMLDivElement, {
             </button>
           </div>
 
-          {/* Size & Color Dot with Text */}
+          {/* Dynamic Size Dropdown & Color Dot with Text */}
           <div className="flex flex-wrap items-center gap-2 mt-1.5">
-            {/* Size Badge */}
-            <span className="inline-flex items-center text-[10px] font-bold text-neutral-700 bg-white border border-neutral-200 px-2 py-0.5 rounded-md shadow-2xs">
-              Size: {item.size}
-            </span>
+            {/* Interactive Size Dropdown with Down Icon */}
+            <div className="relative inline-flex items-center">
+              <span className="text-[10px] font-bold text-neutral-500 mr-1">Size:</span>
+              <div className="relative inline-flex items-center bg-white border border-neutral-300 hover:border-black rounded px-1.5 py-0.5 shadow-2xs transition-colors">
+                <select
+                  value={item.size}
+                  onChange={(e) => onUpdateSize(e.target.value)}
+                  className="text-[10px] font-bold text-neutral-900 bg-transparent pr-3.5 focus:outline-none cursor-pointer appearance-none"
+                  aria-label="Select size"
+                >
+                  {availableSizes.map((sz) => (
+                    <option key={sz} value={sz}>
+                      {sz}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={11} className="pointer-events-none absolute right-1 text-neutral-600 stroke-[2.5]" />
+              </div>
+            </div>
 
             {/* Color Dot + Color Name Text */}
             <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-neutral-700 bg-white border border-neutral-200 px-2 py-0.5 rounded-md shadow-2xs">

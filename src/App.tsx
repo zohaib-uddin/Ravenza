@@ -32,6 +32,7 @@ import OrderDetail from './pages/OrderDetail';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Terms from './pages/Terms';
 import RefundPolicy from './pages/RefundPolicy';
+import ShippingPolicy from './pages/ShippingPolicy';
 import { useStore } from './store/useStore';
 
 /**
@@ -187,6 +188,9 @@ function App() {
             
             {/* Informational Customer Pages */}
             <Route path="/about" element={<StorefrontLayout><About /></StorefrontLayout>} />
+            <Route path="/about-ravenza" element={<StorefrontLayout><About /></StorefrontLayout>} />
+            <Route path="/shipping-policy" element={<StorefrontLayout><ShippingPolicy /></StorefrontLayout>} />
+            <Route path="/shipping-and-delivery" element={<StorefrontLayout><ShippingPolicy /></StorefrontLayout>} />
             <Route path="/track-order" element={<StorefrontLayout><TrackOrder /></StorefrontLayout>} />
             <Route path="/contact" element={<StorefrontLayout><Contact /></StorefrontLayout>} />
             <Route path="/faq" element={<StorefrontLayout><FAQ /></StorefrontLayout>} />

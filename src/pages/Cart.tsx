@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Minus, Plus, X, ShoppingBag, ArrowRight, Gift, Tag, Sparkles, Check, Trash2 } from 'lucide-react';
+import { Minus, Plus, ShoppingBag, ArrowRight, Check, Trash2, ChevronDown, Tag, Gift } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { calculateCartDiscounts } from '../utils/cartDiscounts';
 import { resolveColorHex } from '../utils/colorUtils';
 
 export default function Cart() {
-  const { cart, removeFromCart, updateCartQuantity } = useStore();
+  const { cart, removeFromCart, updateCartQuantity, updateCartSize } = useStore();
   const discounts = calculateCartDiscounts(cart);
   const {
     subtotal,
@@ -57,56 +57,42 @@ export default function Cart() {
           </span>
         </div>
 
-        {/* Top Tier Discount Progress Banner */}
-        <div className="bg-neutral-950 text-white rounded-2xl p-5 mb-8 border border-neutral-800 shadow-md">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-2.5">
-              <span className="flex items-center gap-1.5 bg-amber-400 text-black text-xs font-black tracking-wider px-3 py-1 rounded-full uppercase">
-                <Tag size={12} strokeWidth={2.5} />
-                FLAT 10% OFF
+        {/* Smooth Minimal Bundle Bonus Banner */}
+        <div className="bg-neutral-950 text-white rounded-2xl p-5 mb-8 border border-neutral-800 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold tracking-widest uppercase text-white">
+                Bundle Savings
               </span>
-              <span className="text-sm font-medium text-neutral-200">
-                Applied automatically to your entire bag!
+              <span className="text-xs text-neutral-400">
+                • {tierStatusMessage}
               </span>
             </div>
-            {tierPercent > 0 && (
-              <span className="text-xs font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1 rounded-full flex items-center gap-1.5 w-fit">
-                <Sparkles size={12} />
-                +{tierPercent}% Multi-Buy Tier Bonus Active
-              </span>
-            )}
+            <span className="text-xs font-mono text-neutral-400 font-medium">
+              {totalQty}/5 items added
+            </span>
           </div>
 
-          {/* Progress bar container */}
-          <div className="space-y-2">
-            <div className="flex justify-between text-xs font-semibold text-neutral-300">
-              <span className="flex items-center gap-1.5">
-                <Gift size={15} className="text-amber-400 animate-bounce" />
-                Multi-Buy Progress ({totalQty}/5 items):
-              </span>
-              <span className="text-amber-300 font-bold">{tierStatusMessage}</span>
-            </div>
+          {/* Smooth Monochrome Progress Bar */}
+          <div className="w-full h-2 bg-neutral-800 rounded-full overflow-hidden mb-2.5">
+            <motion.div
+              className="h-full bg-white rounded-full"
+              initial={{ width: 0 }}
+              animate={{ width: `${progressPercent}%` }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+            />
+          </div>
 
-            <div className="relative w-full h-3 bg-neutral-800 rounded-full overflow-hidden">
-              <motion.div
-                className="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 rounded-full"
-                initial={{ width: 0 }}
-                animate={{ width: `${progressPercent}%` }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
-              />
-            </div>
-
-            {/* Pins */}
-            <div className="flex justify-between text-xs font-bold pt-1 text-neutral-400">
-              <span className={unlockedTier1 ? 'text-amber-400 font-extrabold flex items-center gap-1' : 'flex items-center gap-1'}>
-                {unlockedTier1 && <Check size={12} strokeWidth={3} />}
-                Add 2 Items: +5% Extra OFF
-              </span>
-              <span className={unlockedTier2 ? 'text-emerald-400 font-extrabold flex items-center gap-1' : 'flex items-center gap-1'}>
-                {unlockedTier2 && <Check size={12} strokeWidth={3} />}
-                Add 5 Items: +10% Extra OFF
-              </span>
-            </div>
+          {/* Concise Milestone Status */}
+          <div className="flex items-center justify-between text-xs text-neutral-400 font-medium">
+            <span className={unlockedTier1 ? 'text-white font-semibold flex items-center gap-1.5' : 'flex items-center gap-1.5'}>
+              {unlockedTier1 && <Check size={12} strokeWidth={3} />}
+              Add 2 Items: +5% Extra OFF
+            </span>
+            <span className={unlockedTier2 ? 'text-white font-semibold flex items-center gap-1.5' : 'flex items-center gap-1.5'}>
+              {unlockedTier2 && <Check size={12} strokeWidth={3} />}
+              Add 5 Items: +10% Extra OFF
+            </span>
           </div>
         </div>
 
@@ -119,6 +105,23 @@ export default function Cart() {
               const comparePrice = Number(p.compare_at_price || p.compare_price || 0);
               const hasComparePrice = comparePrice > actualPrice;
               const colorHex = resolveColorHex(item.color, p.attributes);
+
+              // Dynamic Available Sizes for this Product
+              const availableSizes: string[] = (() => {
+                let list: string[] = [];
+                if (Array.isArray(p.sizes) && p.sizes.length > 0) {
+                  list = [...p.sizes];
+                } else if (Array.isArray(p.attributes?.sizes) && p.attributes.sizes.length > 0) {
+                  list = [...p.attributes.sizes];
+                } else if (Array.isArray(p.variants_matrix) && p.variants_matrix.length > 0) {
+                  list = Array.from(new Set(p.variants_matrix.map((v: any) => v.size).filter(Boolean)));
+                }
+                if (list.length === 0) list = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+                if (item.size && !list.includes(item.size)) {
+                  list.push(item.size);
+                }
+                return list;
+              })();
 
               return (
                 <motion.div 
@@ -157,11 +160,27 @@ export default function Cart() {
                         </button>
                       </div>
 
-                      {/* Size badge & Color Dot with Text */}
-                      <div className="flex flex-wrap items-center gap-2 mt-2">
-                        <span className="inline-flex items-center text-xs font-bold text-neutral-800 bg-neutral-100 border border-neutral-200 px-2.5 py-1 rounded-md">
-                          Size: {item.size}
-                        </span>
+                      {/* Dynamic Size Dropdown & Color Dot with Text */}
+                      <div className="flex flex-wrap items-center gap-2.5 mt-2">
+                        {/* Interactive Size Dropdown with Down Icon */}
+                        <div className="relative inline-flex items-center">
+                          <span className="text-xs font-bold text-neutral-500 mr-1.5">Size:</span>
+                          <div className="relative inline-flex items-center bg-white border border-neutral-300 hover:border-black rounded-md px-2 py-1 shadow-2xs transition-colors">
+                            <select
+                              value={item.size}
+                              onChange={(e) => updateCartSize(item.product.id, item.size, e.target.value)}
+                              className="text-xs font-bold text-neutral-900 bg-transparent pr-4 focus:outline-none cursor-pointer appearance-none"
+                              aria-label="Select size"
+                            >
+                              {availableSizes.map((sz) => (
+                                <option key={sz} value={sz}>
+                                  {sz}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown size={13} className="pointer-events-none absolute right-1.5 text-neutral-600 stroke-[2.5]" />
+                          </div>
+                        </div>
 
                         <span className="inline-flex items-center gap-2 text-xs font-bold text-neutral-800 bg-neutral-100 border border-neutral-200 px-2.5 py-1 rounded-md">
                           <span 

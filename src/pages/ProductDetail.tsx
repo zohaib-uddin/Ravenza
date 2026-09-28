@@ -158,6 +158,27 @@ export default function ProductDetail() {
     }
   }, [product]);
 
+  const productImages =
+    Array.isArray(product?.images) && product.images.length > 0
+      ? product.images
+      : [product?.image_url || product?.image || 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=1000&fit=crop'];
+
+  // Keyboard navigation for image zoom modal (Arrow keys & Escape) - MUST be declared before any early returns
+  useEffect(() => {
+    if (!isZoomOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsZoomOpen(false);
+      } else if (e.key === 'ArrowLeft') {
+        setActiveImage((prev) => (prev - 1 + productImages.length) % productImages.length);
+      } else if (e.key === 'ArrowRight') {
+        setActiveImage((prev) => (prev + 1) % productImages.length);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isZoomOpen, productImages.length]);
+
   if (isFetchingSingle && !product) {
     return (
       <div className="min-h-screen max-w-[1700px] mx-auto px-4 py-12">
@@ -283,27 +304,6 @@ export default function ProductDetail() {
     product.size_guide_enabled === true ||
     (product.size_guide && product.size_guide.enabled === true)
   );
-
-  const productImages =
-    Array.isArray(product.images) && product.images.length > 0
-      ? product.images
-      : [product.image_url || product.image || 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=1000&fit=crop'];
-
-  // Keyboard navigation for image zoom modal (Arrow keys & Escape)
-  useEffect(() => {
-    if (!isZoomOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsZoomOpen(false);
-      } else if (e.key === 'ArrowLeft') {
-        setActiveImage((prev) => (prev - 1 + productImages.length) % productImages.length);
-      } else if (e.key === 'ArrowRight') {
-        setActiveImage((prev) => (prev + 1) % productImages.length);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isZoomOpen, productImages.length]);
 
   return (
     <div className="min-h-screen bg-white">

@@ -7,6 +7,7 @@ interface CartContextType {
   addToCart: (product: Product, size: string, color: string, quantity?: number, triggerElement?: HTMLElement) => void;
   removeFromCart: (productId: string, size: string) => void;
   updateCartQuantity: (productId: string, size: string, quantity: number) => void;
+  updateCartSize: (productId: string, oldSize: string, newSize: string) => void;
   clearCart: () => void;
   isSidebarOpen: boolean;
   openSidebar: () => void;
@@ -32,6 +33,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const storeAddToCart = useStore(state => state.addToCart);
   const storeRemoveFromCart = useStore(state => state.removeFromCart);
   const storeUpdateCartQuantity = useStore(state => state.updateCartQuantity);
+  const storeUpdateCartSize = useStore(state => state.updateCartSize);
   const storeClearCart = useStore(state => state.clearCart);
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -243,6 +245,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     storeUpdateCartQuantity(productId, size, quantity);
   }, [storeUpdateCartQuantity]);
 
+  const updateCartSize = useCallback((productId: string, oldSize: string, newSize: string) => {
+    storeUpdateCartSize(productId, oldSize, newSize);
+  }, [storeUpdateCartSize]);
+
   const clearCart = useCallback(() => {
     storeClearCart();
   }, [storeClearCart]);
@@ -257,6 +263,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       addToCart,
       removeFromCart,
       updateCartQuantity,
+      updateCartSize,
       clearCart,
       isSidebarOpen,
       openSidebar,

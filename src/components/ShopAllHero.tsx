@@ -1,11 +1,18 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+// ✅ Yahan apni local images import karo (src/images folder se)
+// Note: Apne folder ke mutabiq exact file names aur extension (.jpg, .png, .webp) update kar lena
+import shopHero1 from '../../src/images/shopbanner1.jfif'; 
+import shopHero2 from '../../src/images/banner3.jfif';
+import shopHero3 from '../../src/images/shopbanner3.jfif';
+
+// Array mein imported variables use karo
 const HERO_IMAGES = [
-  'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1920&h=1080&fit=crop',
-  'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1920&h=1080&fit=crop',
-  'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&h=1080&fit=crop',
+  shopHero1,
+  shopHero2,
+  shopHero3,
 ];
 
 export default function ShopAllHero() {

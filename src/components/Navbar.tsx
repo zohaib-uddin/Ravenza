@@ -173,16 +173,7 @@ export default function Navbar() {
                 <span className="hidden md:inline text-xs font-semibold uppercase tracking-wider text-gray-400">Search</span>
               </button>
 
-              {/* Cookie / Privacy Info Icon with subtle status dot */}
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent('open-cookie-preferences'))}
-                className="p-2 hover:bg-gray-100 rounded-full transition-colors relative cursor-pointer text-neutral-600 hover:text-black flex items-center justify-center"
-                title="Cookie & Privacy Settings"
-                aria-label="Cookie & Privacy Settings"
-              >
-                <Info size={18} />
-              </button>
+           
             </div>
 
             {/* Center - Transparent Logo Image Imported Through Code */}

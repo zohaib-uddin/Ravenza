@@ -290,7 +290,7 @@ export default function ShopAllPage() {
                   filtersOpen
                     ? 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6'
                     : 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-6'
-                } gap-[4px]`}
+                } gap-x-[4px] gap-y-3 sm:gap-y-3.5`}
               >
                 {Array.from({ length: 12 }).map((_, i) => (
                   <motion.div
@@ -333,7 +333,7 @@ export default function ShopAllPage() {
                   ))}
                 </motion.div>
               ) : (
-                /* Standard Grid: 6 cards per row on 2xl screens */
+                /* Standard Grid: 6 cards per row on 2xl screens with 10-14px vertical row gap */
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -342,7 +342,7 @@ export default function ShopAllPage() {
                     filtersOpen
                       ? 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6'
                       : 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-6'
-                  } gap-[4px]`}
+                  } gap-x-[4px] gap-y-3 sm:gap-y-3.5`}
                 >
                   {filteredProducts.map((product, i) => (
                     <ProductCard key={product.id} product={product} index={i} fullWidth />
