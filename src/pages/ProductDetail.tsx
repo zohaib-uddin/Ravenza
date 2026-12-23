@@ -533,7 +533,7 @@ export default function ProductDetail() {
               <div className="mt-6">
                 <div className="flex justify-between items-center mb-3">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-black">
-                    SELECT SIZE LUNDDDD
+                    SELECT SIZE
                   </h4>
                   {showSizeGuideButton && (
                     <button
