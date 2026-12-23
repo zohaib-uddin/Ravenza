@@ -157,7 +157,7 @@ export default function Login() {
               Ravenza Customer Portal
             </span>
             <h1 className="text-3xl font-black font-display tracking-tight text-black mt-1">
-              {step === 'email' ? 'Sign In / Instant Access' : 'Enter Verification Code'}
+              {step === 'email' ? 'Sign In' : 'Enter Verification Code'}
             </h1>
             <p className="text-sm text-gray-500 mt-2">
               {step === 'email'
@@ -286,14 +286,7 @@ export default function Login() {
           {/* Admin Switch Notice */}
           <div className="mt-8 pt-6 border-t border-gray-100 text-center">
             <p className="text-xs text-gray-400">
-              Store Administrator?{' '}
-              <button
-                type="button"
-                onClick={() => navigate('/admin/login')}
-                className="font-bold text-black hover:underline inline-flex items-center gap-1"
-              >
-                <Shield size={12} /> Admin Login Portal
-              </button>
+              Sign in to get special shopping discounts.
             </p>
           </div>
         </motion.div>

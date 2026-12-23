@@ -30,3 +30,11 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
     </nav>
   );
 }
+
+
+
+export default function Breadcrumb({ items }: BreadcrumbProps) {
+  return (
+    <nav className='flex items-center gap-2 text-sm text-gray-50'></nav>
+  );
+}
